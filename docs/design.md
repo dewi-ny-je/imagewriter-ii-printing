@@ -1,6 +1,6 @@
 # ImageWriter II network bridge: design proposal
 
-Status: proposal, awaiting confirmation before the build starts.
+Status: Option A (Pi 1 + CUPS) chosen and implemented; see the README for setup.
 
 ## Goal
 
@@ -140,7 +140,7 @@ Mac / PC / iPhone ──IPP/AirPrint──▶ Pi 1 (CUPS) ──UART + MAX3232�
   quality (72/144 dpi vertical), horizontal dpi, colour/mono, block height,
   dither method (Floyd-Steinberg / Atkinson), bidirectional on/off.
 * Connection to the printer: GPIO14/15 UART through a MAX3232 module (about
-  2 EUR), with pin 1 on a GPIO for CTS or, simpler, printer switched to XON/XOFF.
+  2 EUR), printer switched to XON/XOFF (the Pi 1 A/B header has no CTS pin).
   Alternatively an FTDI USB-serial cable with the same mini-DIN wiring.
 * Cost of the Pi 1: rendering a PDF page with Ghostscript at these low
   resolutions takes seconds to tens of seconds on its ARMv6, which is fine next to

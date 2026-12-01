@@ -1,0 +1,42 @@
+%!PS-Adobe-3.0
+%%Title: ImageWriter II colour registration test
+%%Pages: 1
+%%BoundingBox: 0 0 595 842
+%%EndComments
+% Print this with the colour ribbon to tune the "Colour block height" and
+% "Backlash take-up" options. Each numbered row is one horizontal line made
+% of four touching segments: yellow, magenta, cyan, black. With perfect
+% registration the line is straight; a step between segments shows how far
+% the paper drifted after reversing. Rows are 1/3 inch apart, so some always
+% fall at the start or end of a colour block.
+
+/Helvetica findfont 9 scalefont setfont
+1 setlinewidth
+
+/seg { % x y r g b -> -
+  setrgbcolor /yy exch def /xx exch def
+  newpath xx yy moveto 110 0 rlineto stroke
+} def
+
+1 1 30 {
+  /i exch def
+  /y 800 i 24 mul sub def
+  0 setgray 40 y 3 sub moveto i 3 string cvs show
+  80  y 1 1 0 seg
+  190 y 1 0 1 seg
+  300 y 0 1 1 seg
+  410 y 0 0 0 seg
+} for
+
+% solid colour bars at the bottom
+/bar { % x r g b -> -
+  setrgbcolor /x exch def newpath x 20 moveto 60 0 rlineto 30 0 rlineto 0 30 rlineto -90 0 rlineto closepath fill
+} def
+40 1 1 0 bar
+140 1 0 1 bar
+240 0 1 1 bar
+340 1 0 0 bar
+440 0 0 1 bar
+
+showpage
+%%EOF
